@@ -1,0 +1,149 @@
+body{
+    background:#0d1117;
+    color:white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin:0;
+}
+
+/* Cabeçalho */
+header{
+    background:#161b22;
+    padding:20px;
+    text-align:center;
+    border-bottom:3px solid #0d6efd;
+    box-shadow:0px 0px 20px #0d6efd;
+}
+
+/* Caixa principal */
+main{
+    width:80%;
+    margin:40px auto;
+    background:#161b22;
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0px 0px 20px rgba(13,110,253,.3);
+}
+
+/* Títulos */
+
+h1{
+    color:#58a6ff;
+}
+
+h2{
+    text-align:center;
+    color:white;
+}
+
+/* Texto */
+
+p{
+    text-align:center;
+    color:#b3b3b3;
+}
+
+/* Botões */
+
+.menu{
+
+    text-align:center;
+    margin-top:40px;
+
+}
+
+.menu a{
+
+    margin:10px;
+    width:170px;
+    transition:.3s;
+
+}
+
+/* Efeito ao passar o mouse */
+
+.menu a:hover{
+
+    transform:scale(1.08);
+
+}
+
+/* Rodapé */
+
+footer{
+
+    text-align:center;
+    color:#888;
+    margin-top:50px;
+
+}
+/* ===== SELECT2 TEMA DARK ===== */
+
+/* Caixa fechada */
+.select2-container--default .select2-selection--single{
+    background-color: #212529 !important;
+    border: 1px solid #0d6efd !important;
+    height: 38px !important;
+    border-radius: 8px !important;
+}
+
+/* Texto selecionado */
+.select2-container--default .select2-selection--single .select2-selection__rendered{
+    color: white !important;
+    line-height: 38px !important;
+}
+
+/* Seta */
+.select2-container--default .select2-selection--single .select2-selection__arrow b{
+    border-color: white transparent transparent transparent !important;
+}
+
+/* Caixa que abre */
+.select2-dropdown{
+    background-color: #212529 !important;
+    border: 1px solid #0d6efd !important;
+}
+
+/* Campo de pesquisa */
+.select2-search__field{
+    background-color: #212529 !important;
+    color: white !important;
+    border: none !important;
+}
+
+/* Opções */
+.select2-results__option{
+    color: white !important;
+    background-color: #212529 !important;
+}
+
+/* Opção ao passar o mouse */
+.select2-results__option--highlighted{
+    background-color: #0d6efd !important;
+    color: white !important;
+}
+
+.form-control,
+.form-select{
+
+    background-color:#212529;
+    color:white;
+    border:1px solid #0d6efd;
+
+}
+
+.form-control:focus,
+.form-select:focus{
+
+    background-color:#212529;
+    color:white;
+    border-color:#58a6ff;
+    box-shadow:0 0 8px rgba(88,166,255,.5);
+
+}
+
+label{
+
+    color:#58a6ff;
+    font-weight:bold;
+
+}
