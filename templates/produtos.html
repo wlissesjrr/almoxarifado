@@ -1,288 +1,139 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+{% extends "base.html" %}
 
-<head>
-    <meta charset="UTF-8">
-    <title>Produtos</title>
+{% block titulo %}
+Produtos
+{% endblock %}
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+{% block conteudo %}
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
+<h2 class="mb-4">📦 Cadastro de Produtos</h2>
 
-<body>
+<form method="POST">
 
-<header>
-    <h1>📦 Cadastro de Produtos</h1>
-</header>
+    <div class="mb-3">
+        <label>Nome do Produto</label>
+        <input
+            type="text"
+            name="nome"
+            class="form-control"
+            required>
+    </div>
 
-<main>
+    <div class="mb-3">
+        <label>Categoria</label>
 
-<div class="container-fluid">
+        <select
+            name="categoria"
+            class="form-select"
+            required>
 
-    <div class="row">
+            <option value="">Selecione</option>
 
-        <!-- ========================= -->
-        <!-- FORMULÁRIO -->
-        <!-- ========================= -->
+            <option>Escritório</option>
+            <option>Limpeza</option>
+            <option>Medicamentos</option>
+            <option>Odontologia</option>
+            <option>Material Hospitalar</option>
+            <option>Uso Interno</option>
+            <option>Equipamentos</option>
 
-        <div class="col-lg-4">
-
-            <div class="card bg-dark text-white shadow">
-
-                <div class="card-header">
-
-                    <h4>📦 Cadastro de Produto</h4>
-
-                </div>
-
-                <div class="card-body">
-
-                    <form method="POST">
-
-                        <div class="mb-3">
-
-                            <label class="form-label">
-                                Nome do Produto
-                            </label>
-
-                            <input
-                                type="text"
-                                name="nome"
-                                class="form-control"
-                                required>
-
-                        </div>
-
-                        <div class="mb-3">
-
-                            <label class="form-label">
-
-                                Categoria
-
-                            </label>
-
-                            <select
-                                name="categoria"
-                                class="form-select pesquisa"
-                                required>
-
-                                <option></option>
-
-                                <option>Escritório</option>
-                                <option>Limpeza</option>
-                                <option>Medicamentos</option>
-                                <option>Odontologia</option>
-                                <option>Material Hospitalar</option>
-                                <option>Uso Interno</option>
-                                <option>Equipamentos</option>
-
-                            </select>
-
-                        </div>
-
-                        <div class="mb-3">
-
-                            <label class="form-label">
-
-                                Unidade
-
-                            </label>
-
-                            <select
-                                name="unidade"
-                                class="form-select pesquisa"
-                                required>
-
-                                <option></option>
-
-                                <option>Unidade</option>
-                                <option>Caixa</option>
-                                <option>Pacote</option>
-                                <option>Litro</option>
-                                <option>Metro</option>
-                                <option>Frasco</option>
-                                <option>Envelope</option>
-                                <option>Rolo</option>
-                                <option>Fardo</option>
-
-                            </select>
-
-                        </div>
-
-                        <div class="mb-3">
-
-                            <label class="form-label">
-
-                                Estoque Mínimo
-
-                            </label>
-
-                            <input
-                                type="number"
-                                name="estoque_minimo"
-                                class="form-control"
-                                value="0"
-                                min="0">
-
-                        </div>
-
-                        <button
-                            type="submit"
-                            class="btn btn-primary w-100">
-
-                            💾 Salvar Produto
-
-                        </button>
-
-                    </form>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- ========================= -->
-        <!-- TABELA -->
-        <!-- ========================= -->
-
-        <div class="col-lg-8">
-
-            <div class="card bg-dark text-white shadow">
-
-                <div class="card-header">
-
-                    <h4>📋 Produtos Cadastrados</h4>
-
-                </div>
-
-                <div class="card-body">
-
-                    <input
-                        type="text"
-                        id="pesquisaProduto"
-                        class="form-control mb-3"
-                        placeholder="🔍 Pesquisar produto...">
-
-                    <table class="table table-dark table-hover">
-
-                        <thead>
-
-                            <tr>
-
-                                <th>ID</th>
-                                <th>Nome</th>
-                                <th>Categoria</th>
-                                <th>Unidade</th>
-                                <th>Ações</th>
-
-                            </tr>
-
-                        </thead>
-
-                        <tbody id="tabelaProdutos">
-
-                            {% for produto in produtos %}
-
-                            <tr>
-
-                                <td>{{ produto.id }}</td>
-                                <td>{{ produto.nome }}</td>
-                                <td>{{ produto.categoria }}</td>
-                                <td>{{ produto.unidade }}</td>
-
-                                <td>
-
-                                <a
-                                      href="/editar/{{ produto.id }}"
-                                      class="btn btn-warning btn-sm">
-
-                                        ✏️
-
-                                    </a>
-
-                                    </button>
-
-                                <a
-                                      href="/excluir/{{ produto.id }}"
-                                      class="btn btn-danger btn-sm"
-                                      onclick="return confirm('Deseja realmente excluir este produto?')">
-
-                                    🗑️
-
-                                  </a>
-
-                                    </button>
-
-                                </td>
-
-                            </tr>
-
-                            {% endfor %}
-                        
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-            </div>
-
-        </div>
+        </select>
 
     </div>
 
-</div>
+    <div class="mb-3">
 
+        <label>Unidade</label>
 
-</main>
+        <select
+            name="unidade"
+            class="form-select"
+            required>
 
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+            <option value="">Selecione</option>
 
-<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+            <option>Unidade</option>
+            <option>Caixa</option>
+            <option>Pacote</option>
+            <option>Litro</option>
+            <option>Metro</option>
+            <option>Frasco</option>
+            <option>Envelope</option>
+            <option>Rolo</option>
+            <option>Fardo</option>
 
-<script>
+        </select>
 
-$(document).ready(function(){
+    </div>
 
-    $('.pesquisa').select2({
-        placeholder: "Selecione uma opção",
-        width: '100%'
-    });
+    <button
+        type="submit"
+        class="btn btn-primary">
 
-});
+        Salvar
 
-</script>
-<script>
+    </button>
 
-const pesquisa = document.getElementById("pesquisaProduto");
+</form>
 
-pesquisa.addEventListener("keyup", function(){
+<hr>
 
-    let texto = pesquisa.value.toLowerCase();
+<h3>Produtos cadastrados</h3>
 
-    let linhas = document.querySelectorAll("#tabelaProdutos tr");
+<table class="table table-dark table-hover">
 
-    linhas.forEach(function(linha){
+    <thead>
 
-        if(linha.textContent.toLowerCase().includes(texto)){
+        <tr>
 
-            linha.style.display="";
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Categoria</th>
+            <th>Unidade</th>
+            <th>Ações</th>
 
-        }
+        </tr>
 
-        else{
+    </thead>
 
-            linha.style.display="none";
+    <tbody>
 
-        }
+        {% for produto in produtos %}
 
-    });
+        <tr>
 
-});
+            <td>{{ produto.id }}</td>
+            <td>{{ produto.nome }}</td>
+            <td>{{ produto.categoria }}</td>
+            <td>{{ produto.unidade }}</td>
 
-</script>
-</body>
-</html>
+            <td>
+
+                <a
+                    href="/editar/{{ produto.id }}"
+                    class="btn btn-warning btn-sm">
+
+                    ✏️
+
+                </a>
+
+                <a
+                    href="/excluir/{{ produto.id }}"
+                    class="btn btn-danger btn-sm"
+                    onclick="return confirm('Deseja excluir este produto?')">
+
+                    🗑️
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

@@ -112,10 +112,226 @@ def excluir(id):
     return redirect("/produtos")
 
 
-@app.route("/entradas")
+@app.route("/entradas", methods=["GET", "POST"])
 def entradas():
 
-    return render_template("entradas.html")
+    conexao = conectar()
+    cursor = conexao.cursor()
+
+    # Buscar todos os produtos
+    cursor.execute("SELECT * FROM produtos")
+    produtos = cursor.fetchall()
+
+    if request.method == "POST":
+
+        produto_id = request.form["produto"]
+        quantidade = request.form["quantidade"]
+        data = request.form["data"]
+
+        cursor.execute("""
+
+        INSERT INTO entradas
+
+        (produto_id, quantidade, data)
+
+        VALUES (?, ?, ?)
+
+        """, (produto_id, quantidade, data))
+
+        conexao.commit()
+
+        return redirect("/entradas")
+
+    cursor.execute("""
+
+    SELECT
+        entradas.id,
+        produtos.nome,
+        entradas.quantidade,
+        entradas.data
+
+    FROM entradas
+
+    INNER JOIN produtos
+
+    ON entradas.produto_id = produtos.id
+
+    ORDER BY entradas.id DESC
+
+    """)
+
+    entradas = cursor.fetchall()
+
+    conexao.close()
+
+    return render_template(
+        "entradas.html",
+        produtos=produtos,
+        entradas=entradas
+    )
+
+#rota das saídas 
+@app.route("/saidas", methods=["GET", "POST"])
+def saidas():
+
+    conexao = conectar()
+    cursor = conexao.cursor()
+
+    cursor.execute("SELECT * FROM produtos")
+    produtos = cursor.fetchall()
+
+    if request.method == "POST":
+
+        produto_id = request.form["produto"]
+        quantidade = int(request.form["quantidade"])
+        data = request.form["data"]
+        destino = request.form["destino"]
+
+        # Total de entradas
+        cursor.execute("""
+
+        SELECT COALESCE(SUM(quantidade),0)
+
+        FROM entradas
+
+        WHERE produto_id = ?
+
+        """, (produto_id,))
+
+        total_entradas = cursor.fetchone()[0]
+
+        # Total de saídas
+        cursor.execute("""
+
+        SELECT COALESCE(SUM(quantidade),0)
+
+        FROM saidas
+
+        WHERE produto_id = ?
+
+        """, (produto_id,))
+
+        total_saidas = cursor.fetchone()[0]
+
+        estoque_atual = total_entradas - total_saidas
+
+        # Validação
+        if quantidade > estoque_atual:
+
+            conexao.close()
+
+            return f"""
+            <h2>❌ Estoque insuficiente</h2>
+            <p>Disponível: {estoque_atual}</p>
+            <a href='/saidas'>Voltar</a>
+            """
+
+        # Salvar saída
+        cursor.execute("""
+
+        INSERT INTO saidas
+
+        (produto_id, quantidade, data, destino)
+
+        VALUES (?, ?, ?, ?)
+
+        """, (
+
+            produto_id,
+            quantidade,
+            data,
+            destino
+
+        ))
+
+        conexao.commit()
+
+        return redirect("/saidas")
+
+    # Mostrar histórico
+    cursor.execute("""
+
+    SELECT
+        saidas.id,
+        produtos.nome,
+        saidas.quantidade,
+        saidas.data,
+        saidas.destino
+
+    FROM saidas
+
+    INNER JOIN produtos
+    ON produtos.id = saidas.produto_id
+
+    ORDER BY saidas.id DESC
+
+    """)
+
+    saidas = cursor.fetchall()
+
+    conexao.close()
+
+    return render_template(
+        "saidas.html",
+        produtos=produtos,
+        saidas=saidas
+    )
+    
+#rota do estoque
+@app.route("/estoque")
+def estoque():
+
+    conexao = conectar()
+    cursor = conexao.cursor()
+
+    cursor.execute("""
+
+    SELECT
+
+     p.id,
+     p.nome,
+     p.categoria,
+     p.unidade,
+
+     COALESCE(
+
+         (
+            SELECT SUM(e.quantidade)
+
+            FROM entradas e
+
+            WHERE e.produto_id = p.id
+
+         ),0
+
+     ) AS entradas,
+
+     COALESCE(
+
+         (
+             SELECT SUM(s.quantidade)
+
+             FROM saidas s
+
+             WHERE s.produto_id = p.id
+
+         ),0
+
+     ) AS saidas
+
+ FROM produtos p
+ 
+ ORDER BY p.nome
+
+ """)
+    estoque = cursor.fetchall()
+
+    conexao.close()
+
+    return render_template(
+        "estoque.html",
+        estoque=estoque
+    )
 
 # Página inicial
 @app.route("/")

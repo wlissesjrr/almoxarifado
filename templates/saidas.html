@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Saídas
+{% endblock %}
+
+{% block conteudo %}
+
+<h2 class="mb-4">
+
+📤 Saída de Produtos
+
+</h2>
+
+<form method="POST">
+
+    <div class="mb-3">
+
+        <label>Produto</label>
+
+        <select
+            name="produto"
+            class="form-select"
+            required>
+
+            {% for produto in produtos %}
+
+            <option value="{{ produto.id }}">
+
+                {{ produto.nome }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Quantidade</label>
+
+        <input
+            type="number"
+            name="quantidade"
+            class="form-control"
+            required>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Data</label>
+
+        <input
+            type="date"
+            name="data"
+            class="form-control"
+            required>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Destino</label>
+
+        <input
+            type="text"
+            name="destino"
+            class="form-control">
+
+    </div>
+
+    <button class="btn btn-danger">
+
+        Registrar Saída
+
+    </button>
+
+</form>
+
+<hr>
+
+<h3>Últimas Saídas</h3>
+
+<table class="table table-dark table-hover">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Produto</th>
+<th>Quantidade</th>
+<th>Data</th>
+<th>Destino</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for saida in saidas %}
+
+<tr>
+
+<td>{{ saida.id }}</td>
+<td>{{ saida.nome }}</td>
+<td>{{ saida.quantidade }}</td>
+<td>{{ saida.data }}</td>
+<td>{{ saida.destino }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}

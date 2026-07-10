@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Estoque
+{% endblock %}
+
+{% block conteudo %}
+
+<h2 class="mb-4">
+
+📊 Controle de Estoque
+
+</h2>
+
+<table class="table table-dark table-hover">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Produto</th>
+<th>Categoria</th>
+<th>Unidade</th>
+<th>Entradas</th>
+<th>Saídas</th>
+<th>Estoque Atual</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for item in estoque %}
+
+<tr>
+
+<td>{{ item.id }}</td>
+
+<td>{{ item.nome }}</td>
+
+<td>{{ item.categoria }}</td>
+
+<td>{{ item.unidade }}</td>
+
+<td>{{ item.entradas }}</td>
+
+<td>{{ item.saidas }}</td>
+
+<td>
+
+{{ item.entradas - item.saidas }}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}
